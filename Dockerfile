@@ -91,10 +91,10 @@ ARG CONFIG_NATIVE=false
 ARG VARIANT=light
 
 RUN apk --no-cache add build-base git openssh && cd /tmp \
- && wget -q -O - https://github.com/thestinger.keys | while read -r key; do echo "thestinger@github.com $key"; done > allowed_signers \
+ && wget -q -O allowed_signers https://grapheneos.org/allowed_signers && test -s allowed_signers \
  && git config --global gpg.ssh.allowedSignersFile /tmp/allowed_signers && git init hardened_malloc && cd hardened_malloc \
  && git fetch --depth 1 https://github.com/GrapheneOS/hardened_malloc tag ${HARDENED_MALLOC_VERSION} \
- && git checkout FETCH_HEAD && git verify-tag $(git describe --tags) \
+ && git checkout FETCH_HEAD && git verify-tag ${HARDENED_MALLOC_VERSION} \
  && make CONFIG_NATIVE=${CONFIG_NATIVE} VARIANT=${VARIANT}
 
 
